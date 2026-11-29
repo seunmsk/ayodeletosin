@@ -16,11 +16,19 @@
   function renderQuotes(list) {
     if (!list.length) { return; }
     $('quotes').innerHTML = list.map(function (t) {
-      return '<figure class="quote in"><blockquote>' + esc(t.quote) + '</blockquote><figcaption><strong>' + esc(t.name) + '</strong><span>' + esc(t.role || '') + '</span></figcaption></figure>';
+      var long = (t.quote || '').length > 360;
+      return '<figure class="quote in' + (long ? ' clamp' : '') + '"><blockquote>' + esc(t.quote) + '</blockquote>' +
+        (long ? '<button type="button" class="more-btn" aria-expanded="false">Read more</button>' : '') +
+        '<figcaption><strong>' + esc(t.name) + '</strong><span>' + esc(t.role || '') + '</span></figcaption></figure>';
     }).join('');
     $('testimonials').hidden = false;
   }
   renderQuotes(testimonials);
+  $('quotes').addEventListener('click', function (e) {
+    var b = e.target.closest('.more-btn'); if (!b) { return; }
+    var f = b.closest('.quote'), open = f.classList.toggle('open');
+    b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Show less' : 'Read more';
+  });
   /* approved testimonials submitted through ayodeletosin.com/testimonial */
   fetch('/api/testimonials', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { testimonials: [] }; })
     .then(function (d) { if (d && d.testimonials && d.testimonials.length) { renderQuotes(testimonials.concat(d.testimonials)); } })

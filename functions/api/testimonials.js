@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   const title = clean(body.title, 80);
   const organisation = clean(body.organisation, 100);
   const relationship = clean(body.relationship, 120);
-  const quote = clean(body.quote, 700);
+  const quote = clean(body.quote, 3000);
   const email = clean(body.email, 120);
   if (name.length < 2 || quote.length < 20 || !body.consent) {
     return json({ error: 'Please add your name, a testimonial of at least 20 characters, and tick the consent box.' }, 400);

@@ -7,7 +7,7 @@
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=f8761496">
+<link rel="stylesheet" href="styles.css?v=c97f3662">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -254,9 +254,10 @@ body.adm{background:#F6EFE4}
     $('copyLink').onclick = function () { var u = location.origin + '/testimonial.html'; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', u); }); };
     function card(t, actions) { return '<article class="adm-card"><blockquote>' + esc(t.quote) + '</blockquote><p><strong>' + esc(t.name) + '</strong>' + (t.role ? ' · ' + esc(t.role) : '') + '</p>' + (t.relationship ? '<p class="adm-meta">Knows Tosin: ' + esc(t.relationship) + '</p>' : '') + (t.email ? '<p class="adm-meta">Email: ' + esc(t.email) + '</p>' : '') + '<p class="adm-meta">Received ' + esc((t.createdAt || '').slice(0, 10)) + '</p><div class="row">' + actions(t) + '</div></article>'; }
     call('/api/admin', 'GET').then(function (d) {
+      state.tlists = d;
       $('pc').textContent = '(' + d.pending.length + ')'; $('ac').textContent = '(' + d.approved.length + ')';
-      $('pending').innerHTML = d.pending.length ? d.pending.map(function (t) { return card(t, function (t) { return '<button class="btn btn-primary btn-sm" data-ta="approve" data-tid="' + t.id + '">Approve</button><button class="btn btn-outline btn-sm" data-ta="reject" data-tid="' + t.id + '">Delete</button>'; }); }).join('') : '<p class="adm-meta">Nothing waiting.</p>';
-      $('approved').innerHTML = d.approved.length ? d.approved.map(function (t) { return card(t, function (t) { return '<button class="btn btn-outline btn-sm" data-ta="remove" data-tid="' + t.id + '">Remove from site</button>'; }); }).join('') : '<p class="adm-meta">None yet.</p>';
+      $('pending').innerHTML = d.pending.length ? d.pending.map(function (t) { return card(t, function (t) { return '<button class="btn btn-primary btn-sm" data-ta="approve" data-tid="' + t.id + '">Approve</button><button class="btn btn-outline btn-sm" data-tedit="pending" data-tid="' + t.id + '">Edit</button><button class="btn btn-outline btn-sm" data-ta="reject" data-tid="' + t.id + '">Delete</button>'; }); }).join('') : '<p class="adm-meta">Nothing waiting.</p>';
+      $('approved').innerHTML = d.approved.length ? d.approved.map(function (t) { return card(t, function (t) { return '<button class="btn btn-outline btn-sm" data-tedit="approved" data-tid="' + t.id + '">Edit</button><button class="btn btn-outline btn-sm" data-ta="remove" data-tid="' + t.id + '">Remove from site</button>'; }); }).join('') : '<p class="adm-meta">None yet.</p>';
     }).catch(function (e) { $('pending').innerHTML = '<p class="adm-meta">' + esc(e.message) + '</p>'; });
   }
 
@@ -286,6 +287,20 @@ body.adm{background:#F6EFE4}
       pickImage(REG[b.dataset.upload], b.dataset.k, +b.dataset.square || 0);
     } else if (b.dataset.clear) {
       REG[b.dataset.clear].obj[b.dataset.k] = ''; markDirty(REG[b.dataset.clear].file); keepScroll(render);
+    } else if (b.dataset.tedit) {
+      var lst = (state.tlists || {})[b.dataset.tedit] || [], t = lst.filter(function (x) { return x.id === b.dataset.tid; })[0]; if (!t) { return; }
+      var card = b.closest('.adm-card');
+      card.innerHTML = '<label class="fld">Testimonial<textarea class="big" style="min-height:220px" data-e="quote">' + esc(t.quote) + '</textarea></label>' +
+        '<label class="fld">Name<input type="text" data-e="name" value="' + esc(t.name) + '"></label>' +
+        '<label class="fld">Title, organisation<input type="text" data-e="role" value="' + esc(t.role) + '"></label>' +
+        '<div class="row"><button class="btn btn-primary btn-sm" data-tsave="' + b.dataset.tedit + '" data-tid="' + t.id + '">Save</button><button class="btn btn-outline btn-sm" data-tcancel="1">Cancel</button></div>';
+    } else if (b.dataset.tcancel) {
+      renderTestimonials();
+    } else if (b.dataset.tsave) {
+      var cd = b.closest('.adm-card'), v = function (k) { return cd.querySelector('[data-e=' + k + ']').value; };
+      b.disabled = true;
+      call('/api/admin', 'POST', { id: b.dataset.tid, action: 'edit', list: b.dataset.tsave, quote: v('quote'), name: v('name'), role: v('role') })
+        .then(function () { toast('Saved. It updates on the site straight away.'); renderTestimonials(); }).catch(function (err) { alert(err.message); b.disabled = false; });
     } else if (b.dataset.ta) {
       if (b.dataset.ta !== 'approve' && !confirm('Are you sure?')) { return; }
       b.disabled = true; call('/api/admin', 'POST', { id: b.dataset.tid, action: b.dataset.ta }).then(function () { toast(b.dataset.ta === 'approve' ? 'Approved. It is now on the site.' : 'Done.'); renderTestimonials(); }).catch(function (err) { alert(err.message); b.disabled = false; });

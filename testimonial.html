@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=f8761496">
+<link rel="stylesheet" href="styles.css?v=c97f3662">
 </head>
 <body class="article-page">
 <header class="nav-wrap scrolled">
@@ -40,7 +40,7 @@
       <label>Organisation<input name="organisation" maxlength="100" autocomplete="organization"></label>
     </div>
     <label>How do you know Tosin?<input name="relationship" maxlength="120" placeholder="For example: worked together at Knight Frank, 2023 to 2025"></label>
-    <label>Your testimonial<textarea name="quote" rows="6" required maxlength="700" placeholder="What was it like working with him? What did he do well?"></textarea><span class="count" id="count">0 / 700</span></label>
+    <label>Your testimonial<textarea name="quote" rows="6" required maxlength="3000" placeholder="What was it like working with him? What did he do well?"></textarea><span class="count" id="count">0 / 3000</span></label>
     <label>Email <span class="opt">(optional, never shown)</span><input type="email" name="email" maxlength="120" autocomplete="email"></label>
     <p class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></p>
     <label class="check"><input type="checkbox" name="consent" required> I agree that my testimonial, name, job title and organisation can be published on ayodeletosin.com.</label>
@@ -52,7 +52,7 @@
 <script>
 (function(){
   var f=document.getElementById('tform'),msg=document.getElementById('msg'),btn=document.getElementById('send'),cnt=document.getElementById('count');
-  f.quote.addEventListener('input',function(){cnt.textContent=f.quote.value.length+' / 700';});
+  f.quote.addEventListener('input',function(){cnt.textContent=f.quote.value.length+' / 3000';});
   f.addEventListener('submit',function(e){
     e.preventDefault(); msg.hidden=true;
     if(f.name.value.trim().length<2||f.quote.value.trim().length<20||!f.consent.checked){msg.textContent='Please add your name, a testimonial of at least 20 characters, and tick the consent box.';msg.hidden=false;return;}
