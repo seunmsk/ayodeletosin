@@ -22,6 +22,7 @@
         '<figcaption><strong>' + esc(t.name) + '</strong><span>' + esc(t.role || '') + '</span></figcaption></figure>';
     }).join('');
     $('testimonials').hidden = false;
+    var q = $('quotes'); q.scrollLeft = 0; setTimeout(function () { q.dispatchEvent(new Event('scroll')); window.dispatchEvent(new Event('resize')); }, 50);
   }
   renderQuotes(testimonials);
   $('quotes').addEventListener('click', function (e) {
@@ -31,7 +32,7 @@
   });
   /* approved testimonials submitted through ayodeletosin.com/testimonial */
   fetch('/api/testimonials', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { testimonials: [] }; })
-    .then(function (d) { if (d && d.testimonials && d.testimonials.length) { renderQuotes(testimonials.concat(d.testimonials)); } })
+    .then(function (d) { if (d && d.testimonials && d.testimonials.length) { var have = {}; testimonials.forEach(function (t) { if (t.id) { have[t.id] = 1; } }); var extra = d.testimonials.filter(function (t) { return !have[t.id]; }); if (extra.length) { renderQuotes(testimonials.concat(extra)); } } })
     .catch(function () {});
 
   /* ---------- METHODOLOGY STEPPER ---------- */

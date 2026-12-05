@@ -128,7 +128,7 @@ CONTACT = (f'      <p>{e(c["intro"])}</p>\n      <ul class="contact-list">\n'
            + (f'        <li><a href="{e(c["linkedin"])}" target="_blank" rel="noopener">LinkedIn: {e(h["name"])}</a></li>\n' if c.get('linkedin') else '')
            + (f'        <li>{e(c["location"])}</li>\n' if c.get('location') else '') + '      </ul>')
 
-T = json.dumps([{k: t.get(k, '') for k in ('quote', 'name', 'role')} for t in site.get('testimonials', [])], ensure_ascii=False).replace('</', '<\\/')
+T = json.dumps([{k: t.get(k, '') for k in ('id', 'quote', 'name', 'role')} for t in site.get('testimonials', [])], ensure_ascii=False).replace('</', '<\\/')
 
 brand = site.get('brand') or {}
 def brand_mark(prefix):

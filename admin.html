@@ -7,7 +7,7 @@
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=c97f3662">
+<link rel="stylesheet" href="styles.css?v=32241642">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -246,19 +246,29 @@ body.adm{background:#F6EFE4}
   /* ---------- testimonials tab (approval) ---------- */
   function renderTestimonials() {
     var m = $('main');
-    m.innerHTML = '<section class="adm-sec"><h2>Share link</h2><p class="hint">Send this link to people who can vouch for you.</p><p class="help"><strong>ayodeletosin.com/testimonial.html</strong></p><button type="button" class="btn btn-outline btn-sm" id="copyLink">Copy link</button></section>' +
-      '<section class="adm-sec"><h2>Waiting for approval <span id="pc"></span></h2><div id="pending" class="adm-list"><p class="adm-meta">Loading…</p></div></section>' +
-      '<section class="adm-sec"><h2>Approved from the link <span id="ac"></span></h2><div id="approved" class="adm-list"></div></section>' +
-      renderSection({ title: 'Pinned testimonials', hint: 'These always show first. Edit or reorder them here.', path: 'testimonials', type: 'list', label: function (x) { return x.name; }, blank: { quote: '', name: '', role: '' },
-        fields: [{ k: 'quote', label: 'Testimonial', t: 'textarea' }, { k: 'name', label: 'Name' }, { k: 'role', label: 'Title, organisation' }] }, state.site, 'site');
-    $('copyLink').onclick = function () { var u = location.origin + '/testimonial.html'; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', u); }); };
+    state.site.testimonials = state.site.testimonials || [];
     function card(t, actions) { return '<article class="adm-card"><blockquote>' + esc(t.quote) + '</blockquote><p><strong>' + esc(t.name) + '</strong>' + (t.role ? ' · ' + esc(t.role) : '') + '</p>' + (t.relationship ? '<p class="adm-meta">Knows Tosin: ' + esc(t.relationship) + '</p>' : '') + (t.email ? '<p class="adm-meta">Email: ' + esc(t.email) + '</p>' : '') + '<p class="adm-meta">Received ' + esc((t.createdAt || '').slice(0, 10)) + '</p><div class="row">' + actions(t) + '</div></article>'; }
+    function draw(d) {
+      m.innerHTML = '<section class="adm-sec"><h2>Share link</h2><p class="hint">Send this link to people who can vouch for you.</p><p class="help"><strong>ayodeletosin.com/testimonial.html</strong></p><button type="button" class="btn btn-outline btn-sm" id="copyLink">Copy link</button></section>' +
+        '<section class="adm-sec"><h2>Waiting for approval (' + d.pending.length + ')</h2><div class="adm-list">' +
+        (d.pending.length ? d.pending.map(function (t) { return card(t, function (t) { return '<button class="btn btn-primary btn-sm" data-ta="approve" data-tid="' + t.id + '">Approve</button><button class="btn btn-outline btn-sm" data-tedit="pending" data-tid="' + t.id + '">Edit</button><button class="btn btn-outline btn-sm" data-ta="reject" data-tid="' + t.id + '">Delete</button>'; }); }).join('') : '<p class="adm-meta">Nothing waiting.</p>') + '</div></section>' +
+        renderSection({ title: 'Testimonials on the site', hint: 'This is the order they appear in, left to right. The first one shows first. Use ↑ ↓ to move them, then press "Save and publish".', path: 'testimonials', type: 'list',
+          label: function (x) { return x.name; }, blank: { quote: '', name: '', role: '' },
+          fields: [{ k: 'quote', label: 'Testimonial', t: 'textarea' }, { k: 'name', label: 'Name' }, { k: 'role', label: 'Title, organisation' }] }, state.site, 'site');
+      $('copyLink').onclick = function () { var u = location.origin + '/testimonial.html'; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', u); }); };
+    }
+    m.innerHTML = '<p class="adm-meta">Loading…</p>';
     call('/api/admin', 'GET').then(function (d) {
       state.tlists = d;
-      $('pc').textContent = '(' + d.pending.length + ')'; $('ac').textContent = '(' + d.approved.length + ')';
-      $('pending').innerHTML = d.pending.length ? d.pending.map(function (t) { return card(t, function (t) { return '<button class="btn btn-primary btn-sm" data-ta="approve" data-tid="' + t.id + '">Approve</button><button class="btn btn-outline btn-sm" data-tedit="pending" data-tid="' + t.id + '">Edit</button><button class="btn btn-outline btn-sm" data-ta="reject" data-tid="' + t.id + '">Delete</button>'; }); }).join('') : '<p class="adm-meta">Nothing waiting.</p>';
-      $('approved').innerHTML = d.approved.length ? d.approved.map(function (t) { return card(t, function (t) { return '<button class="btn btn-outline btn-sm" data-tedit="approved" data-tid="' + t.id + '">Edit</button><button class="btn btn-outline btn-sm" data-ta="remove" data-tid="' + t.id + '">Remove from site</button>'; }); }).join('') : '<p class="adm-meta">None yet.</p>';
-    }).catch(function (e) { $('pending').innerHTML = '<p class="adm-meta">' + esc(e.message) + '</p>'; });
+      // bring testimonials approved through the link into the ordered list
+      var have = {}, added = 0;
+      state.site.testimonials.forEach(function (t) { if (t.id) { have[t.id] = 1; } });
+      (d.approved || []).forEach(function (t) {
+        if (!have[t.id] && (state.removedT || []).indexOf(t.id) < 0) { state.site.testimonials.push({ id: t.id, quote: t.quote, name: t.name, role: t.role || '' }); added++; }
+      });
+      if (added) { markDirty('site'); toast('Approved testimonials were added to the list below. Arrange them and press "Save and publish".', 6000); }
+      draw(d);
+    }).catch(function (e) { draw({ pending: [] }); toast(e.message); });
   }
 
   /* ---------- events ---------- */
@@ -280,7 +290,7 @@ body.adm{background:#F6EFE4}
       e.preventDefault(); var L = REG[b.dataset.list], i = +b.dataset.i, j = i + (+b.dataset.move);
       if (j < 0 || j >= L.obj.length) { return; } var t = L.obj[i]; L.obj[i] = L.obj[j]; L.obj[j] = t; markDirty(L.file); keepScroll(render);
     } else if (b.dataset.del) {
-      e.preventDefault(); if (!confirm('Delete this item?')) { return; } var L2 = REG[b.dataset.del]; L2.obj.splice(+b.dataset.i, 1); markDirty(L2.file); keepScroll(render);
+      e.preventDefault(); if (!confirm('Delete this item?')) { return; } var L2 = REG[b.dataset.del], gone = L2.obj[+b.dataset.i]; if (L2.obj === state.site.testimonials && gone && gone.id) { (state.removedT = state.removedT || []).push(gone.id); } L2.obj.splice(+b.dataset.i, 1); markDirty(L2.file); keepScroll(render);
     } else if (b.dataset.add) {
       var L3 = REG[b.dataset.add], n = clone(L3.blank); if (state.tab === 'articles') { n._open = true; } L3.obj.push(n); markDirty(L3.file); keepScroll(render);
     } else if (b.dataset.upload) {
@@ -303,7 +313,7 @@ body.adm{background:#F6EFE4}
         .then(function () { toast('Saved. It updates on the site straight away.'); renderTestimonials(); }).catch(function (err) { alert(err.message); b.disabled = false; });
     } else if (b.dataset.ta) {
       if (b.dataset.ta !== 'approve' && !confirm('Are you sure?')) { return; }
-      b.disabled = true; call('/api/admin', 'POST', { id: b.dataset.tid, action: b.dataset.ta }).then(function () { toast(b.dataset.ta === 'approve' ? 'Approved. It is now on the site.' : 'Done.'); renderTestimonials(); }).catch(function (err) { alert(err.message); b.disabled = false; });
+      b.disabled = true; call('/api/admin', 'POST', { id: b.dataset.tid, action: b.dataset.ta }).then(function () { toast(b.dataset.ta === 'approve' ? 'Approved and live. It was added to the end of the list below: move it if you like, then press "Save and publish".' : 'Done.', 6000); renderTestimonials(); }).catch(function (err) { alert(err.message); b.disabled = false; });
     }
   });
 
@@ -349,11 +359,14 @@ body.adm{background:#F6EFE4}
       return call('/api/cms', 'POST', { action: 'save', file: f, data: data });
     });
     Promise.all(jobs).then(function () {
+      return Promise.all((state.removedT || []).map(function (id) { return call('/api/admin', 'POST', { id: id, action: 'remove' }).catch(function () {}); }));
+    }).then(function () {
+      state.removedT = [];
       state.dirty = {}; snapshot = { site: clone(state.site), articles: clone(state.articles) };
       $('savebar').classList.remove('on'); toast('Saved. The live site updates in about 1–2 minutes.', 5000); render();
     }).catch(function (err) { alert('Could not save: ' + err.message); }).then(function () { btn.disabled = false; $('saveMsg').textContent = 'You have unsaved changes.'; });
   });
-  $('discard').addEventListener('click', function () { if (!confirm('Discard your unsaved changes?')) { return; } state.site = clone(snapshot.site); state.articles = clone(snapshot.articles); state.dirty = {}; $('savebar').classList.remove('on'); render(); });
+  $('discard').addEventListener('click', function () { if (!confirm('Discard your unsaved changes?')) { return; } state.site = clone(snapshot.site); state.articles = clone(snapshot.articles); state.dirty = {}; state.removedT = []; $('savebar').classList.remove('on'); render(); });
   window.addEventListener('beforeunload', function (e) { if (Object.keys(state.dirty).length) { e.preventDefault(); e.returnValue = ''; } });
 
   function open() {

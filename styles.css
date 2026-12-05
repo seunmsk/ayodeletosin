@@ -536,3 +536,7 @@ button.btn-link{background:none;border:none;cursor:pointer;font:inherit;font-wei
 .more-btn:hover{text-decoration:underline}
 .quote{justify-content:flex-start}
 .quote figcaption{margin-top:auto}
+
+/* testimonials row */
+.quotes.hs{align-items:flex-start}
+.quotes.hs>.quote{width:min(560px,86vw);min-height:320px}
