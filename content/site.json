@@ -1,11 +1,11 @@
 {
   "hero": {
-    "kicker": "Real Estate & Built Environment Professional · Nigeria",
+    "kicker": "Built Environment | Asset Performance | Sustainability",
     "name": "Tosin Ayodele",
-    "lead": "I am a built environment professional working at the intersection of real estate, facilities management and sustainability. My work focuses on improving building performance, addressing operational inefficiencies and translating environmental challenges into practical, financially viable solutions.\nDrawing on experience in facilities management, project delivery and stakeholder management, these experiences have given me a practical understanding of the challenges facing property owners, businesses and building occupants, including inefficient energy consumption, rising operating costs, underperforming assets, resource constraints and the growing exposure of buildings and communities to environmental risks. \nMy broader ambition is to contribute to the development of more sustainable infrastructure and climate-resilient buildings across Africa while influencing how sustainability is incorporated into real estate investment, development and asset management decisions where buildings and infrastructure deliver not only economic value but also measurable environmental and social benefits.\n",
+    "lead": "I am a built environment professional working at the intersection of real estate, facilities management and sustainability. My work focuses on improving building performance, addressing operational inefficiencies and translating environmental challenges into practical, financially viable solutions.",
     "credentials": "CFM · FMP · PMP",
     "currentRole": "Head, Building Management at Tengen Properties",
-    "photo": "assets/portrait.jpg"
+    "photo": "assets/portrait-2026.jpg"
   },
   "evidence": [
     {
@@ -32,16 +32,19 @@
   "evidenceNote": "Evidence not claims. My work explores how better decisions can improve environmental performance while making financial sense.",
   "pillars": [
     {
-      "title": "Built Environment",
-      "text": "Facilities management, project management, asset performance, operational efficiency and stakeholder management."
+      "title": "Asset Performance",
+      "text": "Improving building operations, asset value and lifecycle performance.",
+      "tags": "Facilities Management • Asset Management • Operational Efficiency • Project Delivery • Lifecycle Performance"
     },
     {
-      "title": "Sustainability",
-      "text": "Practical ways to achieve long term sustainability, reduce resource waste, improve building performance and make environmental improvements financially compelling."
+      "title": "Sustainable Development",
+      "text": "Advancing energy efficiency, resource conservation and climate resilience.",
+      "tags": "Energy Efficiency • Decarbonisation • Water Conservation • Climate Resilience • Sustainable Infrastructure"
     },
     {
-      "title": "Impact",
-      "text": "Knowledge-sharing, capability-building and solutions that can continue beyond individual interventions."
+      "title": "Strategy and Impact",
+      "text": "Connecting financial analysis, risk management and sustainable development.",
+      "tags": "Financial Analysis • Risk Management • Sustainability Strategy • Stakeholder Engagement • Development Impact"
     }
   ],
   "story": {
@@ -283,5 +286,137 @@
     "initials": "TA",
     "logo": "assets/uploads/mx59h1u6-screenshot-2026-12-01-232045.png",
     "tabIcon": "assets/favicon.svg"
+  },
+  "intro": {
+    "eyebrow": "About my work",
+    "paragraphs": [
+      {
+        "text": "Drawing on experience in facilities management, project delivery and stakeholder management, these experiences have given me a practical understanding of the challenges facing property owners, businesses and building occupants, including inefficient energy consumption, rising operating costs, underperforming assets, resource constraints and the growing exposure of buildings and communities to environmental risks."
+      },
+      {
+        "text": "My broader ambition is to contribute to the development of more sustainable infrastructure and climate-resilient buildings across Africa while influencing how sustainability is incorporated into real estate investment, development and asset management decisions, where buildings and infrastructure deliver not only economic value but also measurable environmental and social benefits."
+      }
+    ]
+  },
+  "projects": [
+    {
+      "title": "Energy Performance Improvement",
+      "text": "Improving the energy and financial performance of a commercial mall through targeted building-system upgrades.",
+      "link": "#benin",
+      "linkLabel": "Read the case study"
+    },
+    {
+      "title": "Real Estate Portfolio Management",
+      "text": "Managing operational performance, service delivery and asset risks across a diverse property portfolio.",
+      "link": "#timeline",
+      "linkLabel": "See my experience"
+    },
+    {
+      "title": "Education and Community Impact",
+      "text": "Supporting educational development through practical learning support and student mentorship.",
+      "link": "#education",
+      "linkLabel": "See the impact"
+    }
+  ],
+  "research": {
+    "eyebrow": "Research and development interests",
+    "title": "What I want to understand better",
+    "intro": "My research interests centre on the relationship between the built environment, environmental sustainability and economic development in Africa. I am particularly interested in how buildings and infrastructure can become more resource-efficient, climate-resilient and financially sustainable, and how environmental considerations can shape investment and development decisions.",
+    "items": [
+      {
+        "title": "Sustainable Buildings and Decarbonisation",
+        "text": "Improving building energy performance and reducing the environmental footprint of the built environment."
+      },
+      {
+        "title": "Sustainable Infrastructure Finance",
+        "text": "Understanding how environmental performance and climate risks can inform investment and financing decisions."
+      },
+      {
+        "title": "Climate Justice",
+        "text": "Examining how environmental risks and the benefits of climate action are distributed across communities."
+      },
+      {
+        "title": "Climate-Resilient Cities",
+        "text": "Exploring how urban infrastructure and services can adapt to climate risks and support resilient communities."
+      },
+      {
+        "title": "Data-Driven Asset Management",
+        "text": "Using data, analytics and technology to improve building performance, maintenance and lifecycle decisions."
+      }
+    ]
+  },
+  "climate": {
+    "eyebrow": "Climate justice",
+    "title": "Climate Justice: Who Bears the Cost?",
+    "intro": "Climate change and environmental degradation do not affect everyone equally. Communities with the fewest resources to adapt often face some of the greatest consequences. My interest in climate justice centres on making sustainability and infrastructure development more inclusive, equitable and responsive to the needs of vulnerable communities.",
+    "principles": [
+      {
+        "title": "Distributional justice",
+        "text": "Who benefits from development, and who bears its environmental and social costs?"
+      },
+      {
+        "title": "Procedural justice",
+        "text": "Whose voices are included in decisions that affect their communities?"
+      },
+      {
+        "title": "Recognitional justice",
+        "text": "Are the needs, experiences and vulnerabilities of different groups properly recognised?"
+      },
+      {
+        "title": "Intergenerational justice",
+        "text": "What environmental and infrastructure conditions are we leaving for future generations?"
+      }
+    ],
+    "issuesLabel": "Where it shows up in buildings",
+    "issues": "Energy affordability • Indoor heat • Access to safe water • Flooding • Waste exposure • Coastal livelihoods • How infrastructure is financed"
+  },
+  "approach": {
+    "eyebrow": "Sustainability advisory approach",
+    "title": "Making sustainable building performance practical",
+    "intro": "I am developing an interest in practical sustainability advisory approaches that help property owners and institutions improve the environmental and financial performance of their buildings.",
+    "steps": [
+      {
+        "title": "Assess",
+        "text": "Understand building performance, resource use and environmental risks."
+      },
+      {
+        "title": "Identify",
+        "text": "Locate inefficiencies and opportunities for improvement."
+      },
+      {
+        "title": "Prioritise",
+        "text": "Evaluate interventions based on impact, cost and feasibility."
+      },
+      {
+        "title": "Implement",
+        "text": "Support the delivery of practical improvement measures."
+      },
+      {
+        "title": "Measure",
+        "text": "Track performance and report measurable outcomes."
+      }
+    ],
+    "focus": "Energy • Water • Waste • Building Resilience • Lifecycle Performance",
+    "note": "This is a developing professional approach. It is not a service offered by, or endorsed by, my employer."
+  },
+  "vision": {
+    "eyebrow": "2030 vision",
+    "title": "Beyond Buildings: My 2030 Vision",
+    "intro": "By 2030, I want to contribute to a more sustainable, resilient and equitable built environment across Africa. My ambition is centred on three areas:",
+    "items": [
+      {
+        "title": "Better-performing buildings",
+        "text": "Advancing energy-efficient, resource-conscious and climate-resilient buildings."
+      },
+      {
+        "title": "Sustainable infrastructure investment",
+        "text": "Influencing how environmental performance and climate risks inform infrastructure financing and development decisions."
+      },
+      {
+        "title": "Inclusive development",
+        "text": "Promoting approaches that recognise climate vulnerability, protect livelihoods and distribute development benefits more fairly."
+      }
+    ],
+    "goal": "My long-term goal is to bridge professional practice, research and investment to advance sustainable development across Africa."
   }
 }

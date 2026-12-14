@@ -12,3 +12,9 @@ Personal website for Tosin Ayodele. Hosted on Cloudflare Pages; every push to `m
 - Build command: `python3 build.py`  ·  Build output directory: `/`
 - KV namespace binding: `TESTIMONIALS`
 - Environment variables (Production): `ADMIN_KEY` (secret), `GITHUB_TOKEN` (secret, fine-grained token with Contents read/write on this repo only), optional `GITHUB_REPO` (default `seunmsk/ayodeletosin`)
+
+## Fonts
+The site uses Jost (free, self-hosted in `assets/fonts/`) as a stand-in for Neutraface 2.
+Neutraface 2 is a paid House Industries font. Once a web licence is bought, put the files in
+`assets/fonts/` as `neutraface-400.woff2`, `neutraface-500.woff2` and `neutraface-600.woff2`
+and push: the build picks them up automatically, with no other changes.

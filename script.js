@@ -36,14 +36,7 @@
     .catch(function () {});
 
   /* ---------- METHODOLOGY STEPPER ---------- */
-  var method = [
-    ['Establish the baseline', 'Energy, water, operating costs, waste management and relevant environmental or climate risks.'],
-    ['Diagnose', 'Identify where resources are being wasted and where building performance can improve.'],
-    ['Prioritise', 'Assess interventions against environmental benefit, cost, feasibility, payback and operational disruption.'],
-    ['Build the business case', 'Translate environmental opportunities into evidence that owners, investors and decision-makers can evaluate.'],
-    ['Implement and measure', 'Track performance before and after agreed interventions.'],
-    ['Refine and replicate', 'Use the findings to improve the methodology before applying it elsewhere.']
-  ];
+  var method = (window.SITE_METHOD && window.SITE_METHOD.length) ? window.SITE_METHOD : [['Assess', '']];
   var tabs = $('methodTabs'), panel = $('methodPanel');
   tabs.innerHTML = method.map(function (m, i) {
     return '<button type="button" role="tab" class="method-tab" id="mt' + i + '" aria-controls="methodPanel" data-i="' + i + '"><b>' + (i + 1) + '</b>' + esc(m[0]) + '</button>';
@@ -69,15 +62,7 @@
   showStep(0);
 
   /* ---------- 2030 VISION ---------- */
-  var vision = [
-    ['Learn', 'Deepen expertise in environmental sustainability, climate resilience, policy and sustainable development.'],
-    ['Test', 'Conduct a pilot sustainability assessment using measurable building-performance baselines.'],
-    ['Demonstrate', 'Develop at least one documented case showing the baseline, intervention, outcome and lessons.'],
-    ['Measure', 'Track indicators such as energy, water, operating costs, waste, payback, resilience and occupant outcomes.'],
-    ['Share', 'Publish practical insights, tools and case studies for property owners and professionals.'],
-    ['Influence', 'Use evidence to engage developers, investors, property owners and institutions on integrating sustainability earlier.'],
-    ['Scale', 'Develop a repeatable approach that can be tested across property environments in Nigeria and other African markets.']
-  ];
+  var vision = window.SITE_VISION || [];
   var vl = $('vision-list');
   vl.innerHTML = '<span class="bar" aria-hidden="true"></span>' + vision.map(function (v, i) {
     return '<li class="v" style="transition-delay:' + (i * 0.15) + 's"><span class="v-dot" style="transition-delay:' + (i * 0.25) + 's">' + (i + 1) + '</span><h3>' + esc(v[0]) + '</h3><p>' + esc(v[1]) + '</p></li>';
@@ -145,7 +130,7 @@
         }
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['story', 'work', 'building', 'education', 'ideas', 'vision'].forEach(function (id) { secObs.observe($(id)); });
+    ['story', 'work', 'building', 'climate', 'education', 'ideas', 'vision'].forEach(function (id) { if ($(id)) { secObs.observe($(id)); } });
 
     var methodObs = new IntersectionObserver(function (entries) {
       if (entries[0].isIntersecting && !auto) {

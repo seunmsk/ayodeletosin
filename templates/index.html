@@ -13,9 +13,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://ayodeletosin.com/">
 <link rel="icon" href="{{TAB_ICON}}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+{{FONTS}}
 <link rel="stylesheet" href="styles.css?v={{V}}">
 </head>
 <body data-wa="{{WA}}">
@@ -30,11 +29,10 @@
       <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div class="nav-links" id="navLinks">
-      <a href="#story">My Story</a>
-      <a href="#work">My Work</a>
-      <a href="#building">What I'm Building</a>
-      <a href="#education">Education &amp; Impact</a>
-      <a href="#ideas">Ideas</a>
+      <a href="#story">About</a>
+      <a href="#work">Experience &amp; Projects</a>
+      <a href="#building">Sustainability</a>
+      <a href="#ideas">Research &amp; Ideas</a>
       <a href="#vision">2030 Vision</a>
       <a href="#contact" class="btn btn-primary btn-sm">Contact</a>
     </div>
@@ -50,8 +48,8 @@
       {{HERO_TOP}}
       <div class="row">
         <a href="#work" class="btn btn-primary">View My Work</a>
-        <a href="#building" class="btn btn-outline">What I'm Building</a>
-        <a href="#story" class="btn-link">My Story <span aria-hidden="true">→</span></a>
+        <a href="#building" class="btn btn-outline">Sustainability</a>
+        <a href="#story" class="btn-link">About me <span aria-hidden="true">→</span></a>
       </div>
       {{HERO_BOTTOM}}
     </div>
@@ -68,7 +66,7 @@
 
 <!-- PILLARS -->
 <section class="pillars-sec">
-  <div class="container pillars">{{PILLARS}}</div>
+  <div class="container">{{INTRO}}<div class="pillars">{{PILLARS}}</div></div>
 </section>
 
 <!-- MY STORY -->
@@ -82,9 +80,15 @@
 <section id="work" class="sec sec-tint">
   <div class="container">
     <div class="sec-head">
-      <p class="eyebrow">My Work · Flagship case study</p>
-      <h2>Benin City Mall: turning energy waste into a business case</h2>
-      <p class="sec-sub">Knight Frank Nigeria · 2025</p>
+      <p class="eyebrow">Experience and projects</p>
+      <h2>Work that improves how buildings perform</h2>
+    </div>
+    <div class="projects">{{PROJECTS}}
+    </div>
+
+    <div class="case-head" id="benin">
+      <p class="eyebrow">Case study · Knight Frank Nigeria · 2025</p>
+      <h3 class="case-title">Benin City Mall: improving energy and financial performance</h3>
     </div>
 
     <div class="case">
@@ -92,11 +96,11 @@
       <div class="case-grid">
         <div class="case-block reveal">
           <h3>Context</h3>
-          <p>While working at Knight Frank Nigeria in 2025, I took the initiative to address operational losses at Benin City Mall, which were approximately <strong>USD 3,200 per month</strong>.</p>
+          <p>While working at Knight Frank Nigeria in 2025, I took the initiative to address operational losses at Benin City Mall, a commercial mall where high energy expenses were affecting tenant viability. Losses were approximately <strong>USD 3,200 per month</strong>.</p>
         </div>
         <div class="case-block reveal">
           <h3>Challenge</h3>
-          <p>Energy expenditure was creating pressure for tenants, while further investment required a convincing financial case. I wanted to understand where the building was wasting resources before recommending additional expenditure.</p>
+          <p>Energy costs were putting pressure on tenants. Some businesses, including pop-up stores, had shut down or left. Further investment required a convincing financial case, so I wanted to understand where the building was wasting resources before recommending additional expenditure.</p>
         </div>
       </div>
 
@@ -119,7 +123,7 @@
 
       <div class="case-grid">
         <div class="case-block reveal">
-          <h3>What I did</h3>
+          <h3>My role</h3>
           <ol class="steps-list">
             <li>Reviewed building energy use.</li>
             <li>Identified major sources of avoidable consumption.</li>
@@ -131,12 +135,18 @@
           </ol>
         </div>
         <div class="case-block reveal">
-          <h3>Results</h3>
+          <h3>Interventions</h3>
+          <ul class="steps-list bullets">
+            <li>Replaced older air-conditioning units with Variable Refrigerant Volume (VRV) systems, with timers to manage operating periods.</li>
+            <li>Replaced outdated lighting with LED fittings and installed motion sensors to cut unnecessary lighting use.</li>
+            <li>Installed a timer panel with a float switch at the water treatment plant, so pumps run in response to need rather than continuously.</li>
+          </ul>
+          <h3 class="mt">Results</h3>
           <div class="results">
-            <div class="res"><span class="res-num">27%</span><span class="res-label">Energy reduction</span><span class="tag tag-measured">Measured</span></div>
+            <div class="res"><span class="res-num">27%</span><span class="res-label">Energy reduction against the six-month average baseline</span><span class="tag tag-measured">Measured</span></div>
             <div class="res"><span class="res-num">USD 2,133</span><span class="res-label">Cost savings</span><span class="tag tag-realised">Realised</span></div>
-            <div class="res"><span class="res-num">15%</span><span class="res-label">Improvement in tenant retention</span><span class="tag tag-measured">Measured</span></div>
             <div class="res"><span class="res-num">14 months</span><span class="res-label">Payback</span><span class="tag tag-projected">Projected</span></div>
+            <div class="res"><span class="res-num res-word">Renewed interest</span><span class="res-label">Businesses that had left began showing interest again as operating costs improved</span><span class="tag tag-observed">Observed</span></div>
           </div>
           <p class="projection"><strong>USD 13,714</strong> projected savings over three years. <span class="tag tag-projected">Projected</span></p>
         </div>
@@ -169,10 +179,12 @@
   <div class="container">
     <div class="build-top">
       <div class="sec-head">
-        <p class="eyebrow">What I'm Building</p>
-        <h2>A sustainability advisory model for the built environment</h2>
-        <p class="build-q">My work at Benin City Mall raised a larger question: could the same evidence-led approach become a repeatable model for improving environmental and financial performance across other properties?</p>
-        <p class="build-p">I am exploring a model that would help property owners and institutions understand how their buildings currently perform, identify improvement opportunities, and prioritise interventions that make environmental and financial sense.</p>
+        <p class="eyebrow">{{APPROACH_EYEBROW}}</p>
+        <h2>{{APPROACH_TITLE}}</h2>
+        <p class="build-q">{{APPROACH_INTRO}}</p>
+        <p class="focus-label">Focus areas</p>
+        {{APPROACH_FOCUS}}
+        <p class="build-note">{{APPROACH_NOTE}}</p>
       </div>
       <figure class="building-fig">
         <svg role="img" aria-label="Animated illustration of a building being assessed for energy, water and waste" viewBox="0 0 560 380">
@@ -207,7 +219,7 @@
       </figure>
     </div>
 
-    <h3 class="sub-h light">Proposed methodology</h3>
+    <h3 class="sub-h light">How the approach works</h3>
     <div class="method">
       <div role="tablist" aria-label="Methodology step" class="method-tabs" id="methodTabs"></div>
       <div role="tabpanel" class="method-panel" id="methodPanel" aria-live="polite"></div>
@@ -220,6 +232,22 @@
       </div>
       <span class="tag tag-proposed">Proposed pilot</span>
     </div>
+  </div>
+</section>
+
+<!-- CLIMATE JUSTICE -->
+<section id="climate" class="sec sec-tint">
+  <div class="container">
+    <div class="climate-top">
+      <div class="sec-head">
+        <p class="eyebrow">{{CLIMATE_EYEBROW}}</p>
+        <h2>{{CLIMATE_TITLE}}</h2>
+      </div>
+      <p class="climate-intro">{{CLIMATE_INTRO}}</p>
+    </div>
+    <div class="principles">{{CLIMATE_PRINCIPLES}}
+    </div>
+    <div class="issues">{{CLIMATE_ISSUES}}</div>
   </div>
 </section>
 
@@ -260,11 +288,15 @@
   <div class="container">
     <div class="sec-head row-between">
       <div>
-        <p class="eyebrow">Ideas</p>
-        <h2>Articles on building differently</h2>
+        <p class="eyebrow">Research and ideas</p>
+        <h2>{{RESEARCH_TITLE}}</h2>
       </div>
       <a href="https://www.linkedin.com/in/tosin-ayodele-10151a142/recent-activity/all/" class="btn-link" target="_blank" rel="noopener">More on LinkedIn <span aria-hidden="true">→</span></a>
     </div>
+    <p class="research-intro">{{RESEARCH_INTRO}}</p>
+    <div class="rcards hs" data-hs-label="Research interests">{{RESEARCH_ITEMS}}
+    </div>
+    <h3 class="sub-h">Published</h3>
     <div class="published reveal">
       <div class="pub-copy">
         <p class="eyebrow">Published · World FM Day 2026</p>
@@ -289,11 +321,12 @@
 <section id="vision" class="sec">
   <div class="container">
     <div class="sec-head">
-      <p class="eyebrow">Building Differently</p>
-      <h2>My 2030 vision</h2>
-      <p class="sec-sub">A measurable progression, from improving existing buildings to influencing decisions earlier.</p>
+      <p class="eyebrow">{{VISION_EYEBROW}}</p>
+      <h2>{{VISION_TITLE}}</h2>
+      <p class="sec-sub">{{VISION_INTRO}}</p>
     </div>
-    <ol class="vision hs" id="vision-list" data-hs-label="2030 vision steps"></ol>
+    <ol class="vision vision-3" id="vision-list"></ol>
+    <p class="vision-goal reveal">{{VISION_GOAL}}</p>
   </div>
 </section>
 
@@ -404,6 +437,7 @@
   <img id="lbImg" src="" alt="">
 </dialog>
 
+<script>window.SITE_METHOD={{METHOD_JSON}};window.SITE_VISION={{VISION_JSON}};</script>
 <script>window.SITE_TESTIMONIALS={{TESTIMONIALS_JSON}};</script>
 <script src="script.js?v={{V}}"></script>
 </body>

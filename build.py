@@ -59,18 +59,26 @@ def md(body):
 def words(body): return len(re.sub(r'[#>*\[\]()]', ' ', body or '').split())
 
 # ---------- HOME ----------
+def tag_list(t):
+    if isinstance(t, list): return [x.strip() for x in t if str(x).strip()]
+    return [x.strip() for x in re.split(r'[•·,;\n]', t or '') if x.strip()]
+def tags_html(t, cls='chips'):
+    items = tag_list(t)
+    return f'<div class="{cls}">' + ''.join(f'<span class="chip">{e(x)}</span>' for x in items) + '</div>' if items else ''
+def items_html(items, cls, tag='article'):
+    return ''.join(f'\n      <{tag} class="{cls} reveal"><span class="card-n">{i + 1:02d}</span><h3>{e(x.get("title"))}</h3><p>{e(x.get("text"))}</p></{tag}>' for i, x in enumerate(items or []))
+
 h = site['hero']
 HERO_TOP = (f'<p class="kicker">{e(h["kicker"])}</p>\n      <h1>{e(h["name"])}</h1>\n'
-            f'      <p class="lead">{e(h["lead"])}</p>')
-HERO_BOTTOM = (f'<p class="creds">{e(h["credentials"])}</p>\n' + (f'      <p class="now">{e(h["currentRole"])}</p>\n' if h.get('currentRole') else '')
-               + '    </div>')
-HERO_PHOTO = f'<img src="{e(h["photo"])}" alt="Portrait of {e(h["name"])}" width="896" height="1075">'
+            + ''.join(f'      <p class="lead">{e(x.strip())}</p>\n' for x in (h.get('lead') or '').split('\n') if x.strip()))
+HERO_BOTTOM = (f'<p class="creds">{e(h["credentials"])}</p>\n' + (f'      <p class="now">{e(h["currentRole"])}</p>\n' if h.get('currentRole') else ''))
+HERO_PHOTO = f'<img src="{e(h["photo"])}" alt="Portrait of {e(h["name"])}" width="1000" height="1250">'
 
 EVIDENCE = ''.join(f'\n      <div class="ev">\n        {number_html(x["number"])}\n        <span class="ev-label">{e(x["label"])}</span>\n'
                    + (f'        <span class="tag {tagclass(x.get("tag"))}">{e(x["tag"])}</span>\n' if x.get('tag') else '') + '      </div>'
                    for x in site['evidence']) + '\n    '
 
-PILLARS = ''.join(f'\n    <article class="pillar reveal">\n      {ICONS[i % 3]}\n      <h2>{e(x["title"])}</h2>\n      <p>{e(x["text"])}</p>\n    </article>'
+PILLARS = ''.join(f'\n    <article class="pillar reveal">\n      {ICONS[i % 3]}\n      <h2>{e(x["title"])}</h2>\n      <p>{e(x["text"])}</p>\n      {tags_html(x.get("tags"))}\n    </article>'
                   for i, x in enumerate(site['pillars'])) + '\n  '
 
 def media_html(m):
@@ -137,10 +145,38 @@ def brand_mark(prefix):
     return f'<span class="mono">{e(brand.get("initials") or "TA")}</span>'
 def tab_icon(prefix): return prefix + e(brand.get('tabIcon') or 'assets/favicon.svg')
 
+intro = site.get('intro') or {}
+INTRO = ''
+if intro.get('paragraphs'):
+    INTRO = (f'<div class="intro-band reveal"><p class="eyebrow">{e(intro.get("eyebrow"))}</p><div class="intro-cols">'
+             + ''.join(f'<p>{e(t)}</p>' for t in ((x.get('text') if isinstance(x, dict) else x) for x in intro['paragraphs']) if str(t or '').strip()) + '</div></div>')
+PROJECTS = ''.join(f'\n      <a class="proj reveal" href="{e(x.get("link") or "#work")}"><span class="card-n">{i + 1:02d}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p><span class="proj-link">{e(x.get("linkLabel") or "Read more")} <span aria-hidden="true">→</span></span></a>'
+                   for i, x in enumerate(site.get('projects') or []))
+rs = site.get('research') or {}; cj = site.get('climate') or {}; ap = site.get('approach') or {}; vi = site.get('vision') or {}
+SECT = {
+  'RESEARCH_EYEBROW': e(rs.get('eyebrow')), 'RESEARCH_TITLE': e(rs.get('title')), 'RESEARCH_INTRO': e(rs.get('intro')),
+  'RESEARCH_ITEMS': items_html(rs.get('items'), 'rcard'),
+  'CLIMATE_EYEBROW': e(cj.get('eyebrow')), 'CLIMATE_TITLE': e(cj.get('title')), 'CLIMATE_INTRO': e(cj.get('intro')),
+  'CLIMATE_PRINCIPLES': items_html(cj.get('principles'), 'principle'),
+  'CLIMATE_ISSUES': (f'<p class="issues-label">{e(cj.get("issuesLabel"))}</p>' if cj.get('issuesLabel') else '') + tags_html(cj.get('issues')),
+  'APPROACH_EYEBROW': e(ap.get('eyebrow')), 'APPROACH_TITLE': e(ap.get('title')), 'APPROACH_INTRO': e(ap.get('intro')),
+  'APPROACH_FOCUS': tags_html(ap.get('focus'), 'chips chips-dark'), 'APPROACH_NOTE': e(ap.get('note')),
+  'VISION_EYEBROW': e(vi.get('eyebrow')), 'VISION_TITLE': e(vi.get('title')), 'VISION_INTRO': e(vi.get('intro')), 'VISION_GOAL': e(vi.get('goal')),
+  'METHOD_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in ap.get('steps') or []], ensure_ascii=False).replace('</', '<\\/'),
+  'VISION_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in vi.get('items') or []], ensure_ascii=False).replace('</', '<\\/'),
+  'INTRO': INTRO, 'PROJECTS': PROJECTS,
+}
+# Licensed Neutraface 2 web fonts: drop neutraface-400.woff2 / -500 / -600 into assets/fonts and they are used automatically.
+FONT_FACES = ''.join(f"@font-face{{font-family:'Neutraface 2';src:url('{{P}}assets/fonts/neutraface-{w}.woff2') format('woff2');font-weight:{w};font-display:swap}}"
+                     for w in (400, 500, 600) if os.path.exists(p('assets', 'fonts', f'neutraface-{w}.woff2')))
+def fonts(prefix): return f'<style>{FONT_FACES.replace("{P}", prefix)}</style>' if FONT_FACES else ''
+
 page = open(p('templates/index.html'), encoding='utf-8').read()
+for k, v in SECT.items():
+    page = page.replace('{{' + k + '}}', v)
 for k, v in {'HERO_TOP': HERO_TOP, 'HERO_BOTTOM': HERO_BOTTOM, 'HERO_PHOTO': HERO_PHOTO, 'EVIDENCE': EVIDENCE, 'EVIDENCE_NOTE': e(site.get('evidenceNote')),
              'PILLARS': PILLARS, 'STORY': STORY, 'EXPERIENCE': EXPERIENCE, 'EDUCATION': EDUCATION, 'CERTS': CERTS, 'GALLERY': GALLERY,
-             'ARTICLE_CARDS': ARTICLE_CARDS, 'CONTACT': CONTACT, 'BRAND_MARK': brand_mark(''), 'TAB_ICON': tab_icon(''), 'TESTIMONIALS_JSON': T, 'WA': wa_digits, 'V': V}.items():
+             'ARTICLE_CARDS': ARTICLE_CARDS, 'CONTACT': CONTACT, 'BRAND_MARK': brand_mark(''), 'TAB_ICON': tab_icon(''), 'TESTIMONIALS_JSON': T, 'WA': wa_digits, 'V': V, 'FONTS': fonts('')}.items():
     page = page.replace('{{' + k + '}}', v)
 assert '{{' not in page, re.findall(r'\{\{[A-Z_]+\}\}', page)
 open(p('index.html'), 'w', encoding='utf-8').write(page)
@@ -161,7 +197,7 @@ for i, a in enumerate(arts):
         hero = f'<figure class="{cls}"><img src="../{e(a["image"])}" alt="" width="1600" height="686">{cap}</figure>'
     out = tpl
     for k, v in {'TITLE': e(a['title']), 'STAND': e(a['standfirst']), 'MINS': str(max(1, round(words(a['body']) / 220))), 'BODY': md(a['body']),
-                 'NAV': nav, 'SLUG': e(a['slug']), 'BRAND_MARK': brand_mark('../'), 'TAB_ICON': tab_icon('../'), 'HERO': hero, 'NUM': str(i + 1), 'TOTAL': str(n), 'V': V}.items():
+                 'NAV': nav, 'SLUG': e(a['slug']), 'BRAND_MARK': brand_mark('../'), 'TAB_ICON': tab_icon('../'), 'HERO': hero, 'NUM': str(i + 1), 'TOTAL': str(n), 'V': V, 'FONTS': fonts('../')}.items():
         out = out.replace('{{' + k + '}}', v)
     open(p('ideas', a['slug'] + '.html'), 'w', encoding='utf-8').write(out)
     keep.add(a['slug'] + '.html')

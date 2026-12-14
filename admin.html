@@ -6,8 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=32241642">
+<link rel="stylesheet" href="styles.css?v=bcd25836">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -79,6 +78,7 @@ body.adm{background:#F6EFE4}
     <div class="adm-tabs" role="tablist" id="tabs">
       <button class="adm-tab" role="tab" data-tab="testimonials">Testimonials</button>
       <button class="adm-tab" role="tab" data-tab="main">Main page</button>
+      <button class="adm-tab" role="tab" data-tab="sections">Sections</button>
       <button class="adm-tab" role="tab" data-tab="career">Career</button>
       <button class="adm-tab" role="tab" data-tab="photos">Photos</button>
       <button class="adm-tab" role="tab" data-tab="articles">Articles</button>
@@ -110,12 +110,14 @@ body.adm{background:#F6EFE4}
   var SCHEMA = {
     main: { file: 'site', sections: [
       { title: 'Top of the page', path: 'hero', type: 'object', fields: [
-        { k: 'name', label: 'Name' }, { k: 'kicker', label: 'Line above the name' }, { k: 'lead', label: 'Introduction', t: 'textarea' },
+        { k: 'name', label: 'Name' }, { k: 'kicker', label: 'Line above the name' }, { k: 'lead', label: 'Short introduction (keep it to 50–80 words; longer text goes in "About my work" below)', t: 'textarea' },
         { k: 'credentials', label: 'Credentials line' }, { k: 'currentRole', label: 'Current role line' }, { k: 'photo', label: 'Portrait photo', t: 'image' }] },
       { title: 'Numbers strip', hint: 'The four key numbers under the introduction. Keep it to four.', path: 'evidence', type: 'list', label: function (x) { return x.number + ' · ' + x.label; },
         blank: { number: '', label: '', tag: 'Measured' }, fields: [{ k: 'number', label: 'Number (e.g. 27% or 4.64/5.00)' }, { k: 'label', label: 'What it means' }, { k: 'tag', label: 'Evidence label', t: 'select', options: TAGS }] },
       { title: 'Line under the numbers', path: '', type: 'object', fields: [{ k: 'evidenceNote', label: 'Text', t: 'textarea' }] },
-      { title: 'Three pillars', path: 'pillars', type: 'list', label: function (x) { return x.title; }, blank: { title: '', text: '' }, fields: [{ k: 'title', label: 'Title' }, { k: 'text', label: 'Text', t: 'textarea' }] },
+      { title: 'About my work', hint: 'The paragraphs under the top of the page.', path: 'intro', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }] },
+      { title: 'About my work paragraphs', path: 'intro.paragraphs', type: 'list', label: function (x) { return (x.text || '').slice(0, 60); }, blank: { text: '' }, fields: [{ k: 'text', label: 'Paragraph', t: 'textarea' }] },
+      { title: 'Three categories', path: 'pillars', type: 'list', label: function (x) { return x.title; }, blank: { title: '', text: '', tags: '' }, fields: [{ k: 'title', label: 'Title' }, { k: 'text', label: 'Text', t: 'textarea' }, { k: 'tags', label: 'Topic tags (separate with •)' }] },
       { title: 'My Story', path: 'story', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }] },
       { title: 'Story paragraphs', hint: 'Use the "Photos and videos go here" item to choose where the story photos appear. Edit those photos in the Photos tab.', path: 'story.paragraphs', type: 'list',
         label: function (x) { return x.style === 'media' ? '[Photos and videos go here]' : (x.text || '').slice(0, 60); }, blank: { text: '', style: 'normal' },
@@ -130,6 +132,18 @@ body.adm{background:#F6EFE4}
       { title: 'Education highlights', path: 'education.facts', type: 'list', label: function (x) { return x.big + ' ' + x.small; }, blank: { big: '', small: '' }, fields: [{ k: 'big', label: 'Big text (e.g. First Class)' }, { k: 'small', label: 'Small text (e.g. Honours)' }] },
       { title: 'Certifications', path: 'certifications', type: 'list', label: function (x) { return x.code + ' · ' + x.name; }, blank: { code: '', name: '', detail: '' },
         fields: [{ k: 'code', label: 'Short code (e.g. CFM)' }, { k: 'name', label: 'Full name' }, { k: 'detail', label: 'Issuer and date' }] }
+    ] },
+    sections: { file: 'site', sections: [
+      { title: 'Project cards', hint: 'Cards at the top of Experience and projects. Link can be #benin (case study), #timeline (experience) or #education.', path: 'projects', type: 'list', label: function (x) { return x.title; },
+        blank: { title: '', text: '', link: '#work', linkLabel: 'Read more' }, fields: [{ k: 'title', label: 'Title' }, { k: 'text', label: 'Text', t: 'textarea' }, { k: 'linkLabel', label: 'Button text' }, { k: 'link', label: 'Link' }] },
+      { title: 'Sustainability approach', path: 'approach', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }, { k: 'intro', label: 'Text', t: 'textarea' }, { k: 'focus', label: 'Focus areas (separate with •)' }, { k: 'note', label: 'Note under it', t: 'textarea' }] },
+      { title: 'Approach steps', path: 'approach.steps', type: 'list', label: function (x) { return x.title; }, blank: { title: '', text: '' }, fields: [{ k: 'title', label: 'Step' }, { k: 'text', label: 'Text', t: 'textarea' }] },
+      { title: 'Climate justice', path: 'climate', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }, { k: 'intro', label: 'Text', t: 'textarea' }, { k: 'issuesLabel', label: 'Label above the topics' }, { k: 'issues', label: 'Topics (separate with •)', t: 'textarea' }] },
+      { title: 'Climate justice principles', path: 'climate.principles', type: 'list', label: function (x) { return x.title; }, blank: { title: '', text: '' }, fields: [{ k: 'title', label: 'Title' }, { k: 'text', label: 'Text', t: 'textarea' }] },
+      { title: 'Research interests', path: 'research', type: 'object', fields: [{ k: 'title', label: 'Heading' }, { k: 'intro', label: 'Text', t: 'textarea' }] },
+      { title: 'Research interest cards', path: 'research.items', type: 'list', label: function (x) { return x.title; }, blank: { title: '', text: '' }, fields: [{ k: 'title', label: 'Title' }, { k: 'text', label: 'Text', t: 'textarea' }] },
+      { title: '2030 vision', path: 'vision', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }, { k: 'intro', label: 'Text', t: 'textarea' }, { k: 'goal', label: 'Long-term goal', t: 'textarea' }] },
+      { title: '2030 vision areas', path: 'vision.items', type: 'list', label: function (x) { return x.title; }, blank: { title: '', text: '' }, fields: [{ k: 'title', label: 'Title' }, { k: 'text', label: 'Text', t: 'textarea' }] }
     ] },
     photos: { file: 'site', sections: [
       { title: 'Gallery', path: 'gallery', type: 'object', fields: [{ k: 'title', label: 'Heading' }, { k: 'intro', label: 'Intro text', t: 'textarea' }] },
