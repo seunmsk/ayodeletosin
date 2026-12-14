@@ -136,6 +136,7 @@ c = site['contact']
 wa_digits = re.sub(r'\D', '', c.get('whatsapp', ''))
 CONTACT = (f'      <p>{e(c["intro"])}</p>\n      <ul class="contact-list">\n'
            + (f'        <li><a href="https://wa.me/{wa_digits}" target="_blank" rel="noopener">WhatsApp: {e(c["whatsapp"])}</a></li>\n' if wa_digits else '')
+           + (f'        <li><a href="mailto:{e(c["email"])}">Email: {e(c["email"])}</a></li>\n' if c.get('email') else '')
            + (f'        <li><a href="{e(c["linkedin"])}" target="_blank" rel="noopener">LinkedIn: {e(h["name"])}</a></li>\n' if c.get('linkedin') else '')
            + (f'        <li>{e(c["location"])}</li>\n' if c.get('location') else '') + '      </ul>')
 
@@ -148,6 +149,50 @@ def brand_mark(prefix):
     return f'<span class="mono">{e(brand.get("initials") or "TA")}</span>'
 def tab_icon(prefix): return prefix + e(brand.get('tabIcon') or 'assets/favicon.svg')
 
+cs = site.get('caseStudy') or {}
+def txt(x): return x.get('text', '') if isinstance(x, dict) else str(x)
+def case_html(c):
+    if not c: return ''
+    pct = re.sub(r'[^\d.]', '', str(c.get('donutPercent') or '0')) or '0'
+    off = round(490 * (1 - min(float(pct), 100) / 100))
+    res = ''.join(f'<div class="res"><span class="res-num{"" if re.match(r"^[$€£₦A-Z]{0,4}\s?[\d.,]+", str(r.get("number",""))) else " res-word"}">{e(r.get("number"))}</span><span class="res-label">{e(r.get("label"))}</span>'
+                  + (f'<span class="tag {tagclass(r.get("tag"))}">{e(r.get("tag"))}</span>' if r.get('tag') else '') + '</div>' for r in c.get('results') or [])
+    return f'''    <div class="case-head" id="benin">
+      <p class="eyebrow">{e(c.get("eyebrow"))}</p>
+      <h3 class="case-title">{e(c.get("title"))}</h3>
+    </div>
+    <div class="case">
+      {f'<figure class="case-photo reveal"><img src="{e(c["image"])}" alt="{e(c.get("imageAlt"))}" width="646" height="484" loading="lazy"><figcaption>{e(c.get("caption"))}</figcaption></figure>' if c.get("image") else ''}
+      <div class="case-grid">
+        <div class="case-block reveal"><h3>Context</h3><p>{inline(c.get("context"))}</p></div>
+        <div class="case-block reveal"><h3>Challenge</h3><p>{inline(c.get("challenge"))}</p></div>
+      </div>
+      <div class="found reveal">
+        <div class="found-copy"><h3>What I found</h3><p>{inline(c.get("found"))}</p>{f'<span class="tag {tagclass(c.get("foundTag"))}">{e(c.get("foundTag"))}</span>' if c.get("foundTag") else ''}</div>
+        <figure class="donut-fig">
+          <svg viewBox="0 0 200 200" role="img" aria-label="{e(pct)}% {e(c.get("donutLabel"))}">
+            <circle cx="100" cy="100" r="78" fill="none" stroke="#E6E4E5" stroke-width="26"/>
+            <circle class="donut-arc" cx="100" cy="100" r="78" fill="none" stroke="#802425" stroke-width="26" stroke-dasharray="490" stroke-dashoffset="490" style="--off:{off}" transform="rotate(-90 100 100)"/>
+            <text x="100" y="98" text-anchor="middle" class="donut-num">{e(pct)}%</text>
+            <text x="100" y="122" text-anchor="middle" class="donut-cap">{e(c.get("donutLabel"))}</text>
+          </svg>
+          <figcaption>{e(c.get("donutCaption"))}</figcaption>
+        </figure>
+      </div>
+      <div class="case-grid">
+        <div class="case-block reveal"><h3>My role</h3><ol class="steps-list">{''.join(f'<li>{inline(txt(x))}</li>' for x in c.get("role") or [])}</ol></div>
+        <div class="case-block reveal">
+          <h3>Interventions</h3><ul class="steps-list bullets">{''.join(f'<li>{inline(txt(x))}</li>' for x in c.get("interventions") or [])}</ul>
+          <h3 class="mt">Results</h3><div class="results">{res}</div>
+          {f'<p class="projection">{inline(c["projection"])} ' + (f'<span class="tag {tagclass(c.get("projectionTag"))}">{e(c.get("projectionTag"))}</span>' if c.get("projectionTag") else '') + '</p>' if c.get("projection") else ''}
+        </div>
+      </div>
+      <div class="case-grid">
+        <div class="case-block lesson reveal"><h3>What it taught me</h3><p>{inline(c.get("lesson"))}</p></div>
+        <div class="case-block reveal"><h3>What I would explore next</h3>{tags_html(c.get("next"))}</div>
+      </div>
+    </div>
+'''
 intro = site.get('intro') or {}
 INTRO = ''
 if intro.get('paragraphs'):
@@ -167,7 +212,7 @@ SECT = {
   'VISION_EYEBROW': e(vi.get('eyebrow')), 'VISION_TITLE': e(vi.get('title')), 'VISION_INTRO': e(vi.get('intro')), 'VISION_GOAL': e(vi.get('goal')),
   'METHOD_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in ap.get('steps') or []], ensure_ascii=False).replace('</', '<\\/'),
   'VISION_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in vi.get('items') or []], ensure_ascii=False).replace('</', '<\\/'),
-  'INTRO': INTRO, 'PROJECTS': PROJECTS,
+  'INTRO': INTRO, 'PROJECTS': PROJECTS, 'CASE': case_html(cs),
 }
 # Licensed Neutraface 2 web fonts: drop neutraface-400.woff2 / -500 / -600 into assets/fonts and they are used automatically.
 FONT_FACES = ''.join(f"@font-face{{font-family:'Neutraface 2';src:url('{{P}}assets/fonts/neutraface-{w}.woff2') format('woff2');font-weight:{w};font-display:swap}}"

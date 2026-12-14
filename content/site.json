@@ -278,10 +278,11 @@
     }
   ],
   "contact": {
-    "intro": "Property owners,development institutions, NGOs, collaborators, and anyone interested in making buildings perform better, environmentally and financially, are welcome to get in touch.",
+    "intro": "Property owners, development institutions, NGOs, collaborators, and anyone interested in making buildings perform better, environmentally and financially, are welcome to get in touch.",
     "whatsapp": "+234 816 789 8186",
     "linkedin": "https://www.linkedin.com/in/tosin-ayodele-10151a142",
-    "location": "Lagos, Nigeria"
+    "location": "Lagos, Nigeria",
+    "email": "tosin@ayodeletosin.com"
   },
   "brand": {
     "initials": "TA",
@@ -419,5 +420,79 @@
       }
     ],
     "goal": "My long-term goal is to bridge professional practice, research and investment to advance sustainable development across Africa."
+  },
+  "caseStudy": {
+    "eyebrow": "Case study · Knight Frank Nigeria · 2025",
+    "title": "Benin City Mall: improving energy and financial performance",
+    "image": "assets/benin-city-mall.jpg",
+    "imageAlt": "Front of Benin City Mall with its car park",
+    "caption": "Benin City Mall, Edo State.",
+    "context": "While working at Knight Frank Nigeria in 2025, I took the initiative to address operational losses at Benin City Mall, a commercial mall where high energy expenses were affecting tenant viability. Losses were approximately **USD 3,200 per month**.",
+    "challenge": "Energy costs were putting pressure on tenants. Some businesses, including pop-up stores, had shut down or left. Further investment required a convincing financial case, so I wanted to understand where the building was wasting resources before recommending additional investment.",
+    "found": "My review identified inefficient cooling and lighting practices. Air-conditioning systems were running overnight in areas with little or no activity, and outdated lighting was consuming unnecessary electricity.",
+    "foundTag": "Observed in assessment",
+    "donutPercent": "62",
+    "donutLabel": "of identified waste",
+    "donutCaption": "Overnight cooling and outdated lighting together made up 62% of the energy waste identified.",
+    "role": [
+      {
+        "text": "Reviewed building energy use."
+      },
+      {
+        "text": "Identified major sources of avoidable consumption."
+      },
+      {
+        "text": "Developed practical improvement measures."
+      },
+      {
+        "text": "Translated recommendations into a financial business case."
+      },
+      {
+        "text": "Engaged stakeholders to secure support."
+      },
+      {
+        "text": "Trained the maintenance team to monitor energy consumption."
+      },
+      {
+        "text": "Strengthened service-provider accountability."
+      }
+    ],
+    "interventions": [
+      {
+        "text": "Replaced older air-conditioning units with Variable Refrigerant Volume (VRV) systems, with timers to manage operating periods."
+      },
+      {
+        "text": "Replaced outdated lighting with LED fittings and installed motion sensors to cut unnecessary lighting use."
+      },
+      {
+        "text": "Installed a timer panel with a float switch at the water treatment plant, so pumps run in response to need rather than continuously."
+      }
+    ],
+    "results": [
+      {
+        "number": "27%",
+        "label": "Energy reduction against the six-month average baseline",
+        "tag": "Measured"
+      },
+      {
+        "number": "USD 2,133",
+        "label": "Cost savings",
+        "tag": "Realised"
+      },
+      {
+        "number": "14 months",
+        "label": "Payback",
+        "tag": "Projected"
+      },
+      {
+        "number": "Renewed interest",
+        "label": "Businesses that had left began showing interest again as operating costs improved",
+        "tag": "Observed"
+      }
+    ],
+    "projection": "**USD 13,714** projected savings over three years.",
+    "projectionTag": "Projected",
+    "lesson": "I approached the assignment as a financial problem. The experience showed me that reducing environmental waste and improving financial performance do not always have to compete. With the right evidence, they can reinforce each other.",
+    "next": "Water consumption • Waste and materials • Climate risks • Occupant outcomes • Longer-term resilience • Lifecycle performance"
   }
 }
