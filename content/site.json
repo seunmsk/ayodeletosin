@@ -1,6 +1,6 @@
 {
   "hero": {
-    "kicker": "Built Environment | Asset Performance | Sustainability",
+    "kicker": "Built Environment | Asset Performance | Environmental Sustainability",
     "name": "Tosin Ayodele",
     "lead": "I am a built environment professional working at the intersection of real estate, facilities management and sustainability. My work focuses on improving building performance, addressing operational inefficiencies and translating environmental challenges into practical, financially viable solutions.",
     "credentials": "CFM, FMP, PMP",
@@ -278,7 +278,7 @@
     }
   ],
   "contact": {
-    "intro": "Property owners, development institutions, NGOs, collaborators, and anyone interested in making buildings perform better, environmentally and financially, are welcome to get in touch.",
+    "intro": "Property owners, development institutions, NGOs, collaborators and anyone interested in making buildings perform better, environmentally and financially, are welcome to get in touch.",
     "whatsapp": "+234 816 789 8186",
     "linkedin": "https://www.linkedin.com/in/tosin-ayodele-10151a142",
     "location": "Lagos, Nigeria",
@@ -296,7 +296,7 @@
         "text": "Drawing on experience in facilities management, project delivery and stakeholder management, these experiences have given me a practical understanding of the challenges facing property owners, businesses and building occupants, including inefficient energy consumption, rising operating costs, underperforming assets, resource constraints and the growing exposure of buildings and communities to environmental risks."
       },
       {
-        "text": "My broader ambition is to contribute to the development of more sustainable infrastructure and climate-resilient buildings across Africa while influencing how sustainability is incorporated into real estate investment, development and asset management decisions, where buildings and infrastructure deliver not only economic value but also measurable environmental and social benefits."
+        "text": "My broader ambition is to contribute to the development of more sustainable infrastructure and climate-resilient buildings across Africa while influencing how sustainability is incorporated early into real estate investment, development and asset management decisions, where buildings and infrastructure deliver not only economic value but also measurable environmental and social benefits."
       }
     ]
   },
@@ -429,7 +429,7 @@
     "caption": "Benin City Mall, Edo State.",
     "context": "While working at Knight Frank Nigeria in 2025, I took the initiative to address operational losses at Benin City Mall, a commercial mall where high energy expenses were affecting tenant viability. Losses were approximately **USD 3,200 per month**.",
     "challenge": "Energy costs were putting pressure on tenants. Some businesses, including pop-up stores, had shut down or left. Further investment required a convincing financial case, so I wanted to understand where the building was wasting resources before recommending additional investment.",
-    "found": "My review identified inefficient cooling and lighting practices. Air-conditioning systems were running overnight in areas with little or no activity, and outdated lighting was consuming unnecessary electricity.",
+    "found": "My review identified inefficient cooling and lighting practices. Air-conditioning systems were running overnight in areas with little or no activity and outdated lighting was consuming unnecessary electricity.",
     "foundTag": "Observed in assessment",
     "donutPercent": "62",
     "donutLabel": "of identified waste",
