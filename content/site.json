@@ -3,9 +3,10 @@
     "kicker": "Built Environment | Asset Performance | Sustainability",
     "name": "Tosin Ayodele",
     "lead": "I am a built environment professional working at the intersection of real estate, facilities management and sustainability. My work focuses on improving building performance, addressing operational inefficiencies and translating environmental challenges into practical, financially viable solutions.",
-    "credentials": "CFM · FMP · PMP",
+    "credentials": "CFM, FMP, PMP",
     "currentRole": "Head, Building Management at Tengen Properties",
-    "photo": "assets/portrait-2026.jpg"
+    "photo": "assets/portrait-2026.jpg",
+    "greeting": "Hello, I’m"
   },
   "evidence": [
     {

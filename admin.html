@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=bcd25836">
+<link rel="stylesheet" href="styles.css?v=4ee00d31">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -110,8 +110,8 @@ body.adm{background:#F6EFE4}
   var SCHEMA = {
     main: { file: 'site', sections: [
       { title: 'Top of the page', path: 'hero', type: 'object', fields: [
-        { k: 'name', label: 'Name' }, { k: 'kicker', label: 'Line above the name' }, { k: 'lead', label: 'Short introduction (keep it to 50–80 words; longer text goes in "About my work" below)', t: 'textarea' },
-        { k: 'credentials', label: 'Credentials line' }, { k: 'currentRole', label: 'Current role line' }, { k: 'photo', label: 'Portrait photo', t: 'image' }] },
+        { k: 'greeting', label: 'Greeting above the name (e.g. Hello, I’m)' }, { k: 'name', label: 'Name' }, { k: 'kicker', label: 'Line above the name' }, { k: 'lead', label: 'Short introduction (keep it to 50–80 words; longer text goes in "About my work" below)', t: 'textarea' },
+        { k: 'credentials', label: 'Letters after the name (e.g. CFM, FMP, PMP)' }, { k: 'currentRole', label: 'Current role line' }, { k: 'photo', label: 'Portrait photo', t: 'image' }] },
       { title: 'Numbers strip', hint: 'The four key numbers under the introduction. Keep it to four.', path: 'evidence', type: 'list', label: function (x) { return x.number + ' · ' + x.label; },
         blank: { number: '', label: '', tag: 'Measured' }, fields: [{ k: 'number', label: 'Number (e.g. 27% or 4.64/5.00)' }, { k: 'label', label: 'What it means' }, { k: 'tag', label: 'Evidence label', t: 'select', options: TAGS }] },
       { title: 'Line under the numbers', path: '', type: 'object', fields: [{ k: 'evidenceNote', label: 'Text', t: 'textarea' }] },
@@ -268,7 +268,7 @@ body.adm{background:#F6EFE4}
         (d.pending.length ? d.pending.map(function (t) { return card(t, function (t) { return '<button class="btn btn-primary btn-sm" data-ta="approve" data-tid="' + t.id + '">Approve</button><button class="btn btn-outline btn-sm" data-tedit="pending" data-tid="' + t.id + '">Edit</button><button class="btn btn-outline btn-sm" data-ta="reject" data-tid="' + t.id + '">Delete</button>'; }); }).join('') : '<p class="adm-meta">Nothing waiting.</p>') + '</div></section>' +
         renderSection({ title: 'Testimonials on the site', hint: 'This is the order they appear in, left to right. The first one shows first. Use ↑ ↓ to move them, then press "Save and publish".', path: 'testimonials', type: 'list',
           label: function (x) { return x.name; }, blank: { quote: '', name: '', role: '' },
-          fields: [{ k: 'quote', label: 'Testimonial', t: 'textarea' }, { k: 'name', label: 'Name' }, { k: 'role', label: 'Title, organisation' }] }, state.site, 'site');
+          fields: [{ k: 'quote', label: 'Testimonial', t: 'textarea' }, { k: 'greeting', label: 'Greeting above the name (e.g. Hello, I’m)' }, { k: 'name', label: 'Name' }, { k: 'role', label: 'Title, organisation' }] }, state.site, 'site');
       $('copyLink').onclick = function () { var u = location.origin + '/testimonial.html'; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { toast('Link copied'); }, function () { prompt('Copy this link', u); }); };
     }
     m.innerHTML = '<p class="adm-meta">Loading…</p>';

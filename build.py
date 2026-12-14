@@ -69,9 +69,12 @@ def items_html(items, cls, tag='article'):
     return ''.join(f'\n      <{tag} class="{cls} reveal"><span class="card-n">{i + 1:02d}</span><h3>{e(x.get("title"))}</h3><p>{e(x.get("text"))}</p></{tag}>' for i, x in enumerate(items or []))
 
 h = site['hero']
-HERO_TOP = (f'<p class="kicker">{e(h["kicker"])}</p>\n      <h1>{e(h["name"])}</h1>\n'
+HERO_TOP = (f'<p class="kicker">{e(h["kicker"])}</p>\n      <h1>'
+            + (f'<span class="hello">{e(h["greeting"])}</span>' if h.get('greeting') else '')
+            + f'<span class="nm">{e(h["name"])}</span>'
+            + (f'<span class="postnom">{e(h["credentials"])}</span>' if h.get('credentials') else '') + '</h1>\n'
             + ''.join(f'      <p class="lead">{e(x.strip())}</p>\n' for x in (h.get('lead') or '').split('\n') if x.strip()))
-HERO_BOTTOM = (f'<p class="creds">{e(h["credentials"])}</p>\n' + (f'      <p class="now">{e(h["currentRole"])}</p>\n' if h.get('currentRole') else ''))
+HERO_BOTTOM = ((f'      <p class="now">{e(h["currentRole"])}</p>\n' if h.get('currentRole') else ''))
 HERO_PHOTO = f'<img src="{e(h["photo"])}" alt="Portrait of {e(h["name"])}" width="1000" height="1250">'
 
 EVIDENCE = ''.join(f'\n      <div class="ev">\n        {number_html(x["number"])}\n        <span class="ev-label">{e(x["label"])}</span>\n'

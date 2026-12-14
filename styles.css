@@ -592,3 +592,8 @@ h1,h2,h3,h4{font-weight:500}
 .vision-3 .v p{font-size:15.5px}
 .vision-goal{margin:40px 0 0;padding:28px 32px;border-radius:24px;background:var(--maroon-tint);font-family:var(--serif);font-size:clamp(19px,2vw,24px);line-height:1.45;color:var(--maroon-dark)}
 @media (max-width:860px){.vision.vision-3{grid-template-columns:1fr;gap:0}}
+
+/* hero greeting + post-nominals */
+.hero h1 .hello{display:block;font-family:var(--sans);font-weight:400;font-size:clamp(22px,2.4vw,30px);letter-spacing:0;color:var(--maroon);margin-bottom:6px}
+.hero h1 .nm{display:inline}
+.hero h1 .postnom{display:block;margin:12px 0 0;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:400;font-size:clamp(20px,2.1vw,28px);letter-spacing:.02em;color:var(--muted);vertical-align:baseline;white-space:nowrap}
