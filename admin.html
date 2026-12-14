@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=2e71125b">
+<link rel="stylesheet" href="styles.css?v=bced8589">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -156,6 +156,8 @@ body.adm{background:#F6EFE4}
       { title: '2030 vision areas', path: 'vision.items', type: 'list', label: function (x) { return x.title; }, blank: { title: '', text: '' }, fields: [{ k: 'title', label: 'Title' }, { k: 'text', label: 'Text', t: 'textarea' }] }
     ] },
     photos: { file: 'site', sections: [
+      { title: 'Knight Frank Academy photos', hint: 'Shown on the Knight Frank Academy card. Use ↑ ↓ to change the order.', path: 'academyPhotos', type: 'list', label: function (x) { return x.caption || x.src; },
+        blank: { src: '', alt: '', caption: '' }, fields: [{ k: 'src', label: 'Photo', t: 'image' }, { k: 'caption', label: 'Caption', t: 'textarea' }, { k: 'alt', label: 'Short description of the photo (for screen readers)' }] },
       { title: 'Gallery', path: 'gallery', type: 'object', fields: [{ k: 'title', label: 'Heading' }, { k: 'intro', label: 'Intro text', t: 'textarea' }] },
       { title: 'Gallery photos', hint: 'Use ↑ ↓ to change the order. "Wide" makes a photo larger.', path: 'gallery.photos', type: 'list', label: function (x) { return x.caption; },
         blank: { src: '', alt: '', caption: '', wide: false }, fields: [{ k: 'src', label: 'Photo', t: 'image' }, { k: 'caption', label: 'Caption', t: 'textarea' }, { k: 'alt', label: 'Short description of the photo (for screen readers)' }, { k: 'wide', label: 'Wide', t: 'check' }] },

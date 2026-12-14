@@ -213,6 +213,9 @@ SECT = {
   'METHOD_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in ap.get('steps') or []], ensure_ascii=False).replace('</', '<\\/'),
   'VISION_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in vi.get('items') or []], ensure_ascii=False).replace('</', '<\\/'),
   'INTRO': INTRO, 'PROJECTS': PROJECTS, 'CASE': case_html(cs),
+  'ACADEMY_PHOTOS': ('<div class="kfa hs" data-hs-label="Knight Frank Academy photos">' + ''.join(
+      f'<figure class="kfa-item"><img src="{e(x.get("src"))}" alt="{e(x.get("alt"))}" width="1600" height="1200" loading="lazy">' + (f'<figcaption>{e(x.get("caption"))}</figcaption>' if x.get('caption') else '') + '</figure>'
+      for x in site.get('academyPhotos') or [] if x.get('src')) + '</div>') if site.get('academyPhotos') else '',
 }
 # Licensed Neutraface 2 web fonts: drop neutraface-400.woff2 / -500 / -600 into assets/fonts and they are used automatically.
 FONT_FACES = ''.join(f"@font-face{{font-family:'Neutraface 2';src:url('{{P}}assets/fonts/neutraface-{w}.woff2') format('woff2');font-weight:{w};font-display:swap}}"

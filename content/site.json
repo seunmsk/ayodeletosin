@@ -494,5 +494,27 @@
     "projectionTag": "Projected",
     "lesson": "I approached the assignment as a financial problem. The experience showed me that reducing environmental waste and improving financial performance do not always have to compete. With the right evidence, they can reinforce each other.",
     "next": "Water consumption • Waste and materials • Climate risks • Occupant outcomes • Longer-term resilience • Lifecycle performance"
-  }
+  },
+  "academyPhotos": [
+    {
+      "src": "assets/knight-frank-academy.jpg",
+      "alt": "Tosin presenting a session on the role of facilities management in the built environment",
+      "caption": "The role of FM in the built environment."
+    },
+    {
+      "src": "assets/kfa-project-management.jpg",
+      "alt": "Tosin presenting a project management session to an Academy cohort",
+      "caption": "Project management session."
+    },
+    {
+      "src": "assets/kfa-cohort.jpg",
+      "alt": "Group photo with a Knight Frank Academy cohort in front of the Academy backdrop",
+      "caption": "With a Knight Frank Academy cohort."
+    },
+    {
+      "src": "assets/kfa-project-management-2.jpg",
+      "alt": "Tosin taking the cohort through the closing stage of the project management process",
+      "caption": "Closing a project: the final stage of the process."
+    }
+  ]
 }
