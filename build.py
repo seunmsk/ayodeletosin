@@ -213,6 +213,18 @@ SECT = {
   'METHOD_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in ap.get('steps') or []], ensure_ascii=False).replace('</', '<\\/'),
   'VISION_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in vi.get('items') or []], ensure_ascii=False).replace('</', '<\\/'),
   'INTRO': INTRO, 'PROJECTS': PROJECTS, 'CASE': case_html(cs),
+  'PODCAST': (lambda pc: f'''<section id="podcast" class="podcast-sec" aria-label="Podcast">
+  <div class="container"><div class="podcast reveal">
+    <div class="pod-wave" aria-hidden="true">{''.join(f'<span style="--i:{i}"></span>' for i in range(14))}</div>
+    <div class="pod-copy">
+      <p class="pod-label"><span class="pod-dot"></span>{e(pc.get("label") or "Coming soon")}</p>
+      <p class="pod-kind">{e(pc.get("kind"))}</p>
+      <h2>{e(pc.get("title"))}</h2>
+      <p class="pod-text">{e(pc.get("text"))}</p>
+      {f'<a href="#contact" class="btn btn-light" data-pod-notify>{e(pc["button"])}</a>' if pc.get("button") else ''}
+    </div>
+  </div></div>
+</section>''' if pc.get('show', True) and pc.get('title') else '')(site.get('podcast') or {}),
   'ACADEMY_PHOTOS': ('<div class="kfa hs" data-hs-label="Knight Frank Academy photos">' + ''.join(
       f'<figure class="kfa-item"><img src="{e(x.get("src"))}" alt="{e(x.get("alt"))}" width="1600" height="1200" loading="lazy">' + (f'<figcaption>{e(x.get("caption"))}</figcaption>' if x.get('caption') else '') + '</figure>'
       for x in site.get('academyPhotos') or [] if x.get('src')) + '</div>') if site.get('academyPhotos') else '',

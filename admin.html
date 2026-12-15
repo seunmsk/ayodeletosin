@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=bced8589">
+<link rel="stylesheet" href="styles.css?v=6d3924df">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -134,6 +134,8 @@ body.adm{background:#F6EFE4}
         fields: [{ k: 'code', label: 'Short code (e.g. CFM)' }, { k: 'name', label: 'Full name' }, { k: 'detail', label: 'Issuer and date' }] }
     ] },
     sections: { file: 'site', sections: [
+      { title: 'Podcast (coming soon)', hint: 'Untick "Show on site" to hide it. When the podcast launches, change the label (e.g. "Now live") and the button text.', path: 'podcast', type: 'object', fields: [
+        { k: 'show', label: 'Show on site', t: 'check' }, { k: 'label', label: 'Badge (e.g. Coming soon)' }, { k: 'kind', label: 'Small line above the name' }, { k: 'title', label: 'Podcast name' }, { k: 'text', label: 'Description', t: 'textarea' }, { k: 'button', label: 'Button text (leave empty for no button)' }] },
       { title: 'Benin City Mall case study', hint: 'Wrap words in **double stars** to make them bold.', path: 'caseStudy', type: 'object', fields: [
         { k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }, { k: 'image', label: 'Photo', t: 'image' }, { k: 'caption', label: 'Photo caption' },
         { k: 'context', label: 'Context', t: 'textarea' }, { k: 'challenge', label: 'Challenge', t: 'textarea' }, { k: 'found', label: 'What I found', t: 'textarea' }, { k: 'foundTag', label: 'Label under What I found' },

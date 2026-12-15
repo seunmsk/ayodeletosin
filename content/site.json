@@ -516,5 +516,13 @@
       "alt": "Tosin taking the cohort through the closing stage of the project management process",
       "caption": "Closing a project: the final stage of the process."
     }
-  ]
+  ],
+  "podcast": {
+    "show": true,
+    "label": "Coming soon",
+    "title": "What Keeps the Lights On",
+    "kind": "A podcast",
+    "text": "Conversations about the buildings we live and work in, and what it really takes to keep them running well: facilities, energy, maintenance, sustainability and the people behind them.",
+    "button": "Get notified when it launches"
+  }
 }

@@ -216,3 +216,10 @@
 
   $('year').textContent = new Date().getFullYear();
 })();
+
+document.querySelectorAll('[data-pod-notify]').forEach(function (a) {
+  a.addEventListener('click', function () {
+    var m = document.querySelector('#contact textarea');
+    if (m && !m.value) { m.value = 'Hi Tosin, please let me know when What Keeps the Lights On launches.'; }
+  });
+});
