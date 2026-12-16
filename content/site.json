@@ -524,5 +524,36 @@
     "kind": "A podcast",
     "text": "Conversations about the buildings we live and work and what it really takes to keep them running well: facilities management, energy, net zero, sustainability and the people behind them.",
     "button": "Get notified when it launches"
+  },
+  "engagement": {
+    "eyebrow": "Industry engagement and thought leadership",
+    "title": "Conversations shaping the built environment",
+    "intro": "Engaging with industry professionals, contributing to knowledge exchange and facilitating conversations on issues shaping the built environment.",
+    "items": [
+      {
+        "role": "Moderator",
+        "title": "From Price Shock to Project Profitability",
+        "subtitle": "Rethinking procurement, costs and financing in construction",
+        "organiser": "Materials Pro",
+        "date": "3 December 2026",
+        "format": "Live webinar, Google Meet",
+        "text": "Moderated a panel on how developers and contractors can protect project profitability as building material prices rise, covering procurement, cost control and project funding.",
+        "image1": "assets/eng-materialspro-moderator.jpg",
+        "image2": "assets/eng-materialspro-panel.jpg",
+        "image3": "assets/eng-materialspro-meet.jpg"
+      },
+      {
+        "role": "Panelist",
+        "title": "Building Career Equity",
+        "subtitle": "Maximising the value of your skills, experience and professional relationships",
+        "organiser": "Thrive Times Round Table",
+        "date": "1 August 2026",
+        "format": "Virtual",
+        "text": "Joined a panel of professionals from finance, audit, tech, digital strategy and facilities on professional development, career growth and the value of skills and relationships.",
+        "image1": "assets/eng-thrive-times-flyer.jpg",
+        "image2": "assets/eng-thrive-times-meet.jpg",
+        "image3": ""
+      }
+    ]
   }
 }

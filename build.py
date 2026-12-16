@@ -193,6 +193,29 @@ def case_html(c):
       </div>
     </div>
 '''
+def engagement_html(g):
+    items = [x for x in (g or {}).get('items') or [] if x.get('title')]
+    if not items: return ''
+    def card(x):
+        imgs = [x.get(k) for k in ('image1', 'image2', 'image3') if x.get(k)]
+        alt = f'{x.get("title")}: {x.get("organiser")}'
+        gal = ('<div class="eng-imgs">' + ''.join(
+            f'<button type="button" class="eng-img" data-lightbox="{e(s)}" data-alt="{e(alt)}"><img src="{e(s)}" alt="{e(alt)}" loading="lazy"></button>' for s in imgs) + '</div>') if imgs else ''
+        meta = ' · '.join(e(v) for v in (x.get('organiser'), x.get('date'), x.get('format')) if v)
+        return (f'<article class="eng-card reveal">{gal}<div class="eng-body">'
+                + (f'<span class="eng-role">{e(x["role"])}</span>' if x.get('role') else '')
+                + f'<h3>{e(x["title"])}</h3>' + (f'<p class="eng-sub">{e(x["subtitle"])}</p>' if x.get('subtitle') else '')
+                + f'<p class="eng-meta">{meta}</p>' + (f'<p class="eng-text">{e(x["text"])}</p>' if x.get('text') else '') + '</div></article>')
+    return f'''<section id="engagement" class="sec">
+  <div class="container">
+    <div class="sec-head">
+      <p class="eyebrow">{e(g.get("eyebrow"))}</p>
+      <h2>{e(g.get("title"))}</h2>
+      <p class="sec-sub">{e(g.get("intro"))}</p>
+    </div>
+    <div class="eng-list hs" data-hs-label="Industry engagement">{''.join(card(x) for x in items)}</div>
+  </div>
+</section>'''
 intro = site.get('intro') or {}
 INTRO = ''
 if intro.get('paragraphs'):
@@ -212,7 +235,7 @@ SECT = {
   'VISION_EYEBROW': e(vi.get('eyebrow')), 'VISION_TITLE': e(vi.get('title')), 'VISION_INTRO': e(vi.get('intro')), 'VISION_GOAL': e(vi.get('goal')),
   'METHOD_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in ap.get('steps') or []], ensure_ascii=False).replace('</', '<\\/'),
   'VISION_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in vi.get('items') or []], ensure_ascii=False).replace('</', '<\\/'),
-  'INTRO': INTRO, 'PROJECTS': PROJECTS, 'CASE': case_html(cs),
+  'INTRO': INTRO, 'PROJECTS': PROJECTS, 'CASE': case_html(cs), 'ENGAGEMENT': engagement_html(site.get('engagement')),
   'PODCAST': (lambda pc: f'''<section id="podcast" class="podcast-sec" aria-label="Podcast">
   <div class="container"><div class="podcast reveal">
     <div class="pod-wave" aria-hidden="true">{''.join(f'<span style="--i:{i}"></span>' for i in range(14))}</div>

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=6d3924df">
+<link rel="stylesheet" href="styles.css?v=07a5954a">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -134,6 +134,11 @@ body.adm{background:#F6EFE4}
         fields: [{ k: 'code', label: 'Short code (e.g. CFM)' }, { k: 'name', label: 'Full name' }, { k: 'detail', label: 'Issuer and date' }] }
     ] },
     sections: { file: 'site', sections: [
+      { title: 'Industry engagement', path: 'engagement', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }, { k: 'intro', label: 'Text', t: 'textarea' }] },
+      { title: 'Industry engagement events', hint: 'Newest first. Each event can have up to three pictures (flyer, screenshot, photo).', path: 'engagement.items', type: 'list', label: function (x) { return (x.role ? x.role + ' · ' : '') + x.title; },
+        blank: { role: 'Panelist', title: '', subtitle: '', organiser: '', date: '', format: '', text: '', image1: '', image2: '', image3: '' },
+        fields: [{ k: 'role', label: 'My role (e.g. Panelist, Moderator, Speaker)' }, { k: 'title', label: 'Event title' }, { k: 'subtitle', label: 'Subtitle' }, { k: 'organiser', label: 'Organiser' }, { k: 'date', label: 'Date' }, { k: 'format', label: 'Format (e.g. Virtual, Google Meet, Lagos)' }, { k: 'text', label: 'What it was about / what I did', t: 'textarea' },
+          { k: 'image1', label: 'Picture 1', t: 'image' }, { k: 'image2', label: 'Picture 2', t: 'image' }, { k: 'image3', label: 'Picture 3', t: 'image' }] },
       { title: 'Podcast (coming soon)', hint: 'Untick "Show on site" to hide it. When the podcast launches, change the label (e.g. "Now live") and the button text.', path: 'podcast', type: 'object', fields: [
         { k: 'show', label: 'Show on site', t: 'check' }, { k: 'label', label: 'Badge (e.g. Coming soon)' }, { k: 'kind', label: 'Small line above the name' }, { k: 'title', label: 'Podcast name' }, { k: 'text', label: 'Description', t: 'textarea' }, { k: 'button', label: 'Button text (leave empty for no button)' }] },
       { title: 'Benin City Mall case study', hint: 'Wrap words in **double stars** to make them bold.', path: 'caseStudy', type: 'object', fields: [
