@@ -193,6 +193,24 @@ def case_html(c):
       </div>
     </div>
 '''
+def knowledge_html(k):
+    if not k or not k.get('title'): return ''
+    paras = ''.join(f'<p>{e(x.get("text") if isinstance(x, dict) else x)}</p>' for x in k.get('paragraphs') or [])
+    return f'''<section id="knowledge" class="sec sec-tint">
+  <div class="container knowledge">
+    <div class="knowledge-copy reveal">
+      <p class="eyebrow">{e(k.get("eyebrow"))}</p>
+      <h2>{e(k.get("title"))}</h2>
+      <div class="knowledge-text">{paras}</div>
+    </div>
+    <a class="guide-card reveal" href="{e(k.get("articleLink"))}" target="_blank" rel="noopener">
+      <span class="guide-meta">{e(k.get("articleMeta"))}</span>
+      <h3>{e(k.get("articleTitle"))}</h3>
+      <p>{e(k.get("articleText"))}</p>
+      <span class="guide-link">{e(k.get("linkLabel"))} <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+</section>'''
 def engagement_html(g):
     items = [x for x in (g or {}).get('items') or [] if x.get('title')]
     if not items: return ''
@@ -235,7 +253,7 @@ SECT = {
   'VISION_EYEBROW': e(vi.get('eyebrow')), 'VISION_TITLE': e(vi.get('title')), 'VISION_INTRO': e(vi.get('intro')), 'VISION_GOAL': e(vi.get('goal')),
   'METHOD_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in ap.get('steps') or []], ensure_ascii=False).replace('</', '<\\/'),
   'VISION_JSON': json.dumps([[x.get('title', ''), x.get('text', '')] for x in vi.get('items') or []], ensure_ascii=False).replace('</', '<\\/'),
-  'INTRO': INTRO, 'PROJECTS': PROJECTS, 'CASE': case_html(cs), 'ENGAGEMENT': engagement_html(site.get('engagement')),
+  'INTRO': INTRO, 'PROJECTS': PROJECTS, 'CASE': case_html(cs), 'ENGAGEMENT': engagement_html(site.get('engagement')), 'KNOWLEDGE': knowledge_html(site.get('knowledge')),
   'PODCAST': (lambda pc: f'''<section id="podcast" class="podcast-sec" aria-label="Podcast">
   <div class="container"><div class="podcast reveal">
     <div class="pod-wave" aria-hidden="true">{''.join(f'<span style="--i:{i}"></span>' for i in range(14))}</div>

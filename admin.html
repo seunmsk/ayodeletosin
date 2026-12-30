@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Site admin | Tosin Ayodele</title>
 <link rel="icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=07a5954a">
+<link rel="stylesheet" href="styles.css?v=90e7570c">
 <style>
 body.adm{background:#F6EFE4}
 .adm-top{position:sticky;top:0;z-index:20;background:rgba(246,239,228,.96);backdrop-filter:blur(8px);border-bottom:1px solid #E6DACB}
@@ -134,6 +134,8 @@ body.adm{background:#F6EFE4}
         fields: [{ k: 'code', label: 'Short code (e.g. CFM)' }, { k: 'name', label: 'Full name' }, { k: 'detail', label: 'Issuer and date' }] }
     ] },
     sections: { file: 'site', sections: [
+      { title: 'Passing knowledge forward', hint: 'The guide card and text under the heading. Leave the link as the LinkedIn activity page, or paste the direct article link.', path: 'knowledge', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }, { k: 'articleTitle', label: 'Guide title' }, { k: 'articleMeta', label: 'Guide details (e.g. LinkedIn article · date)' }, { k: 'articleText', label: 'Guide description', t: 'textarea' }, { k: 'articleLink', label: 'Link to the guide' }, { k: 'linkLabel', label: 'Link text' }] },
+      { title: 'Passing knowledge forward: paragraphs', path: 'knowledge.paragraphs', type: 'list', label: function (x) { return (x.text || '').slice(0, 60); }, blank: { text: '' }, fields: [{ k: 'text', label: 'Paragraph', t: 'textarea' }] },
       { title: 'Industry engagement', path: 'engagement', type: 'object', fields: [{ k: 'eyebrow', label: 'Small label' }, { k: 'title', label: 'Heading' }, { k: 'intro', label: 'Text', t: 'textarea' }] },
       { title: 'Industry engagement events', hint: 'Newest first. Each event can have up to three pictures (flyer, screenshot, photo).', path: 'engagement.items', type: 'list', label: function (x) { return (x.role ? x.role + ' · ' : '') + x.title; },
         blank: { role: 'Panelist', title: '', subtitle: '', organiser: '', date: '', format: '', text: '', image1: '', image2: '', image3: '' },

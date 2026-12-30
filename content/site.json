@@ -567,5 +567,25 @@
         "image3": ""
       }
     ]
+  },
+  "knowledge": {
+    "eyebrow": "Passing knowledge forward",
+    "title": "Sharing what I learned on the CFM journey",
+    "paragraphs": [
+      {
+        "text": "After earning my Certified Facility Manager (CFM) credential from IFMA in December 2025, I created and shared a practical examination preparation guide on LinkedIn, drawing from my own experience navigating the process."
+      },
+      {
+        "text": "What began as an effort to make the journey easier for others has since supported built environment professionals across different parts of the world, with several sharing their success stories."
+      },
+      {
+        "text": "I believe knowledge becomes more valuable when it is shared and used to help others grow."
+      }
+    ],
+    "articleTitle": "Acing the CFM Exam, My Complete 4-Month Preparation Guide",
+    "articleMeta": "LinkedIn article · January 26, 2026",
+    "articleText": "A clear, step-by-step roadmap: preparing for the exam over four months, the final four weeks, and what exam day is really like.",
+    "articleLink": "https://www.linkedin.com/in/tosin-ayodele-10151a142/recent-activity/all/",
+    "linkLabel": "Read the guide on LinkedIn"
   }
 }
